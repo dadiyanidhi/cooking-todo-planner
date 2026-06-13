@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AhaarAI - Personal Meal Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <span class="icon">🥗</span>
+                <h1>Ahaar<span>AI</span></h1>
+            </div>
+            <p class="tagline">Smart Indian Meal Planning for Every Home</p>
+        </header>
+
+        <div id="loading-overlay" class="loading-overlay">
+            <div class="loader"></div>
+            <p>AI is brainstorming your meals...</p>
+        </div>
+
+        <main id="main-content">
+            <!-- Onboarding Step -->
+            <section id="step-1" class="step active">
+                <div class="card">
+                    <h2>Choose Your Dietary Preference</h2>
+                    <p>Tailor your recipes to your lifestyle</p>
+                    <div class="main-diet-selector" id="main-diet-selector">
+                        <div class="selectable main-choice" data-main="Veg">🥦 Veg</div>
+                        <div class="selectable main-choice" data-main="Non-Veg">🍗 Non-Veg</div>
+                    </div>
+                    <div id="sub-diet-container" style="display: none; margin-top: 2rem;">
+                        <p style="margin-bottom: 1rem;">Refine your choice:</p>
+                        <div class="options-grid" id="sub-diet-options">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" id="next-to-budget" disabled>Continue</button>
+                </div>
+            </section>
+
+            <!-- Budget Step -->
+            <section id="step-2" class="step">
+                <div class="card">
+                    <h2>Set Your Daily Budget</h2>
+                    <p>We'll suggest meals that fit your pocket</p>
+                    <div class="budget-options" id="budget-options">
+                        <!-- Polulated by JS -->
+                    </div>
+                    <div class="navigation-btns">
+                        <button class="btn btn-secondary" onclick="app.prevStep()">Back</button>
+                        <button class="btn btn-primary" id="next-to-days" disabled>Continue</button>
+                    </div>
+                </div>
+            </section>
+
+             <!-- Days Step -->
+             <section id="step-3" class="step">
+                <div class="card">
+                    <h2>Select Planning Days</h2>
+                    <p>Which days would you like to plan for?</p>
+                    <div class="days-controls" style="margin-bottom: 1rem; text-align: left;">
+                        <button class="btn-text" id="select-all-days">Select All Days</button>
+                    </div>
+                    <div class="days-selector" id="days-selector">
+                        <label class="day-chip"><input type="checkbox" value="Mon"> <span>Mon</span></label>
+                        <label class="day-chip"><input type="checkbox" value="Tue"> <span>Tue</span></label>
+                        <label class="day-chip"><input type="checkbox" value="Wed"> <span>Wed</span></label>
+                        <label class="day-chip"><input type="checkbox" value="Thu"> <span>Thu</span></label>
+                        <label class="day-chip"><input type="checkbox" value="Fri"> <span>Fri</span></label>
+                        <label class="day-chip"><input type="checkbox" value="Sat"> <span>Sat</span></label>
+                        <label class="day-chip"><input type="checkbox" value="Sun"> <span>Sun</span></label>
+                    </div>
+                    <div class="navigation-btns">
+                        <button class="btn btn-secondary" onclick="app.prevStep()">Back</button>
+                        <button class="btn btn-cta" id="generate-plan">Generate AI Plan ✨</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Step -->
+            <section id="step-4" class="step results-step">
+                <div class="results-header">
+                    <h2>Your Weekly Meal Plan</h2>
+                    <div class="summary-chips">
+                        <span id="summary-diet">Veg</span>
+                        <span id="summary-budget">Standard</span>
+                    </div>
+                </div>
+                
+                <div class="results-viewer">
+                    <button class="nav-btn prev" id="prev-day">❮</button>
+                    <div id="meal-plan-container" class="meal-timeline">
+                        <!-- Results populated here -->
+                    </div>
+                    <button class="nav-btn next" id="next-day">❯</button>
+                </div>
+
+                <div class="grocery-section card">
+                    <h3>🛒 Grocery List & Substitutions</h3>
+                    <ul id="grocery-list"></ul>
+                </div>
+
+                <button class="btn btn-secondary" onclick="location.reload()">Reset Planner</button>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 AhaarAI Hackathon Warm-up</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
